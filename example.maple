@@ -9,7 +9,8 @@ test_value = { name = 'This is a test value!', value = [ 1273, 'Down to Rockefel
 
 songs = [
 	{
-		title = 'Rockefeller Street'
+		// title = 'Rockefeller Street'
+		title,
 		lyrics = [
 			1732,
 			'Down to Rockefeller Street',
@@ -27,3 +28,4 @@ songs = [
 ]
 
 another_string = "Hello, World!"
+// trailing comment with no newline at EOF
