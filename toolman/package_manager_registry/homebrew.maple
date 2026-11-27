@@ -1,0 +1,8 @@
+name = "Homebrew"
+alias = "brew"
+installation = [
+	{
+		manager = "direct"
+		command = '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
+	}
+]

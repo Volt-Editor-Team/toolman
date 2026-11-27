@@ -1,0 +1,11 @@
+name = "julia"
+extensions = [".jl"]
+aliases = ["jl"]
+executable = "julia"
+
+installations = [
+	{
+		manager = ""
+		package = ""
+	}
+]

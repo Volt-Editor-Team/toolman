@@ -1,0 +1,11 @@
+name = "python"
+extensions = [".py"]
+aliases = ["py"]
+executable = "python"
+
+installations = [
+	{
+		manager = ""
+		package = ""
+	}
+]
