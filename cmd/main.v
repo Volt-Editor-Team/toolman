@@ -5,6 +5,8 @@ import v.vmod
 import os
 import toolman.tool_detector
 
+// TODO: add language flag for checking single langauge
+
 pub fn main() {
 	// TODO: load languages
 
@@ -62,6 +64,30 @@ pub fn main() {
 						path_str := if 'path' in config.to_map() { config.get('path').to_str() } else { '' }
 						longest_path = if path_str.len > longest_path { path_str.len } else { longest_path }
 						content << '${lang:-15} ${availability_str:-12} ${path_str}'
+					}
+					println('')
+					println('${'NAME':-15} ${'STATUS':-12} PATH')
+					println('-'.repeat(29 + longest_path)) // 15 (name) + 1 (space) + 12 (status) + 1 (space)
+					for row in content {
+						println(row)
+					}
+					println('')
+				}
+			},
+			cli.Command{
+				name:        'package-managers'
+				alias: 'pm'
+				description: 'Show Package Managers'
+				execute:     fn (cmd cli.Command) ! {
+					packages := tool_detector.get_package_managers()
+
+					mut content := []string{cap: packages.len}
+					mut longest_path := 0 // longest string in last column to get first row separator to stretch far enough
+					for package, config in packages {
+						availability_str := if config.get('availability').to_bool() { 'FOUND' } else { 'NOT FOUND' }
+						path_str := if 'path' in config.to_map() { config.get('path').to_str() } else { '' }
+						longest_path = if path_str.len > longest_path { path_str.len } else { longest_path }
+						content << '${package:-15} ${availability_str:-12} ${path_str}'
 					}
 					println('')
 					println('${'NAME':-15} ${'STATUS':-12} PATH')

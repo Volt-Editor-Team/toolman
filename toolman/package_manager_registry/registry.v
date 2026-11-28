@@ -1,5 +1,7 @@
 module package_manager_registry
 
-const builtin = [
-	$embed_file('homebrew.maple')
+pub const builtin = [
+	$embed_file('homebrew.maple'),
+	$embed_file('winget.maple')
+
 ]

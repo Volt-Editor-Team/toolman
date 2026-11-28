@@ -1,0 +1,11 @@
+name = "WinGet"
+alias = "winget"
+executable = "winget"
+os = ["windows"]
+
+installation = [
+	{
+		manager = "direct"
+		command = ''
+	}
+]

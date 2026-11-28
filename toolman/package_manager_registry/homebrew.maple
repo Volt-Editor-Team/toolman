@@ -1,5 +1,8 @@
 name = "Homebrew"
 alias = "brew"
+executable = "brew"
+os = ["macos"]
+
 installation = [
 	{
 		manager = "direct"
