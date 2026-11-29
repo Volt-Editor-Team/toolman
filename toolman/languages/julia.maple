@@ -1,7 +1,7 @@
 name = "julia"
 extensions = [".jl"]
 aliases = ["jl"]
-executable = "julia"
+executables = ["julia"]
 
 installations = [
 	{

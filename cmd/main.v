@@ -74,7 +74,7 @@ fn list_all_supported_package_managers() {
 		content.writeln(content_str)
 	}
 
-	println(formatted_string('Detected ${@OS} support package managers:', bold_gray))
+	println(formatted_string('Detected ${@OS} supported package managers:', bold_gray))
 	println('')
 	println('${bold}${'NAME':-15} ${'STATUS':-12} PATH${format_reset}')
 	println('-'.repeat(29 + longest_path)) // 15 (name) + 1 (space) + 12 (status) + 1 (space)
