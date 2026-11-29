@@ -22,7 +22,7 @@ fn formatted_string(base string, format string) string {
 }
 
 fn list_all_supported_languages() {
-	languages := tool_detector.language_registry
+	languages := tool_detector.get_languages()
 
 	mut content := strings.new_builder(4096)
 	mut longest_path := 0 // longest string in last column to get first row separator to stretch far enough
@@ -44,7 +44,6 @@ fn list_all_supported_languages() {
 		content.writeln(content_str)
 	}
 
-	println('')
 	println(formatted_string('Detected available programming languages:', bold_gray))
 	println('')
 	println('${'NAME':-15} ${'STATUS':-12} PATH')
@@ -75,7 +74,6 @@ fn list_all_supported_package_managers() {
 		content.writeln(content_str)
 	}
 
-	println('')
 	println(formatted_string('Detected ${@OS} support package managers:', bold_gray))
 	println('')
 	println('${bold}${'NAME':-15} ${'STATUS':-12} PATH${format_reset}')
@@ -183,7 +181,6 @@ pub fn main() {
 					mut target_languages := cmd.flags.get_strings('language') or { [] }
 
 					for l in target_languages {
-						println('')
 						language := tool_detector.get_language(l)
 						if language != none {
 							println(formatted_string('Detected supported programming language: ${l}', bold_gray))

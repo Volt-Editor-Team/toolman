@@ -1,0 +1,13 @@
+name = "c"
+extensions = [".c", ".h"]
+aliases = ["c"]
+
+executables = ["clang", "gcc", "cc"]
+command = ["clang"]
+
+installations = [
+    {
+        manager = ""
+        package = ""
+    }
+]

@@ -1,0 +1,13 @@
+name = "cpp"
+extensions = [".cpp", ".cc", ".cxx", ".hpp", ".hh", ".hxx", ".h++"]
+aliases = ["c++", "cplusplus", "cxx", "cpp"]
+
+executables = ["clang++", "g++", "c++"]
+command = ["clang++"]
+
+installations = [
+    {
+        manager = ""
+        package = ""
+    }
+]
