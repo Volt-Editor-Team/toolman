@@ -6,6 +6,10 @@ import os
 // generated map from parsing .maple files
 type ConfigFormat = map[string]maple2.ValueT
 
+interface Registry {
+	get_all() ConfigFormat
+	get(target string) ?ConfigFormat
+}
 
 struct ExecutableStatus {
 	pub:

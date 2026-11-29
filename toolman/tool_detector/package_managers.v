@@ -3,10 +3,16 @@ module tool_detector
 import package_managers
 import maple2
 
+pub const package_manager_registry = PackageManagerRegistry.new()
 
-pub const package_manager_registry = get_package_managers()
+@[minify; noinit]
+struct PackageManagerRegistry implements Registry {
+	package_managers ConfigFormat @[required]
+}
 
-fn get_package_managers() ConfigFormat {
+
+@[comptime]
+fn PackageManagerRegistry.new() PackageManagerRegistry{
 	mut res := ConfigFormat{}
 	for package in package_managers.builtin {
 		mut data := maple2.load(package.to_string(), true) or {
@@ -29,6 +35,21 @@ fn get_package_managers() ConfigFormat {
 		res[name] = data
 	}
 
-	return res
+	return PackageManagerRegistry{
+		package_managers: res
+	}
+}
+
+@[inline; noalloc; must_use]
+fn (registry PackageManagerRegistry) get_all() ConfigFormat {
+	return registry.package_managers
+}
+
+@[inline; noalloc; must_use]
+fn (registry PackageManagerRegistry) get(target string) ?ConfigFormat {
+	if target in registry.package_managers {
+		return registry.package_managers.get(target).to_map()
+	}
+	return none
 }
 

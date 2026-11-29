@@ -1,2 +1,24 @@
 name = "ruff"
-language = "python"
+languages = ["python"]
+
+executables = ["ruff"]
+
+command = [
+    "ruff",
+    "server"
+]
+
+installations = [
+    {
+        manager = "homebrew"
+        package = "ruff"
+    },
+    {
+        manager = "pip"
+        package = "ruff"
+    },
+    {
+        manager = "uv"
+        package = "ruff"
+    }
+]

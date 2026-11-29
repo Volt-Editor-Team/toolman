@@ -1,0 +1,21 @@
+name = "clangd"
+languages = ["c", "cpp"]
+executable = "clangd"
+extensions = [".c", ".h", ".cpp", ".hpp"]
+
+command = [
+    "clangd",
+    "--background-index",
+    "--clang-tidy"
+]
+
+installations = [
+    {
+        manager = "homebrew"
+        package = "llvm"
+    },
+    {
+        manager = "macports"
+        package = "clang"
+    }
+]

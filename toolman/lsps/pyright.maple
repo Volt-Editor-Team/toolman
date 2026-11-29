@@ -1,0 +1,19 @@
+name = "pyright"
+languages = ["python"]
+executable = "pyright-langserver"
+
+command = [
+    "pyright-langserver",
+    "--stdio"
+]
+
+installations = [
+    {
+        manager = "homebrew"
+        package = "pyright"
+    },
+    {
+        manager = "npm"
+        package = "pyright"
+    }
+]

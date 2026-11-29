@@ -3,14 +3,16 @@ module tool_detector
 import languages
 import maple2
 
-const language_registry = build_language_registry()
+const language_registry = LanguageRegistry.new()
 
-struct LanguageRegistry {
+@[minify; noinit]
+struct LanguageRegistry implements Registry {
 	aliases map[string]string
-	languages ConfigFormat
+	languages ConfigFormat @[required]
 }
 
-fn build_language_registry() LanguageRegistry {
+@[comptime]
+fn LanguageRegistry.new() LanguageRegistry {
 	mut alias_map := map[string]string{}
 	mut language_map := ConfigFormat{}
 
@@ -51,22 +53,24 @@ fn build_language_registry() LanguageRegistry {
 	}
 }
 
-pub fn get_languages() ConfigFormat {
-	return language_registry.languages
-}
-
-fn resolve_alias(alias string) ?string {
+@[inline; noalloc; must_use]
+fn (registry LanguageRegistry) resolve_alias(alias string) ?string {
 	return language_registry.aliases[alias] or { none }
 }
 
-@[inline; must_use]
-pub fn get_language(target string) ?ConfigFormat {
-	if target in language_registry.languages {
-		return language_registry.languages.get(target).to_map()
+@[inline; noalloc; must_use]
+fn (registry LanguageRegistry) get_all() ConfigFormat {
+	return registry.languages
+}
+
+@[inline; noalloc; must_use]
+fn (registry LanguageRegistry) get(target string) ?ConfigFormat {
+	if target in registry.languages {
+		return registry.languages.get(target).to_map()
 	}
 
-	if full_name := resolve_alias(target) {
-		return language_registry.languages.get(full_name).to_map()
+	if full_name := registry.resolve_alias(target) {
+		return registry.languages.get(full_name).to_map()
 	}
 
 	return none

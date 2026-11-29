@@ -53,7 +53,7 @@ fn list_all_supported_languages() {
 
 fn list_all_supported_package_managers() {
 
-	packages := tool_detector.package_manager_registry
+	packages := tool_detector.get_package_managers()
 	mut content := strings.new_builder(4096)
 	mut longest_path := 0 // longest string in last column to get first row separator to stretch far enough
 
