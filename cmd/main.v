@@ -5,6 +5,7 @@ import v.vmod
 import os
 import toolman.tool_detector
 import strings
+import time
 
 // TODO: add language flag for checking single langauge
 
@@ -21,27 +22,19 @@ fn formatted_string(base string, format string) string {
 }
 
 fn list_all_supported_languages() {
-	languages := tool_detector.get_languages()
+	languages := tool_detector.language_registry
 
 	mut content := strings.new_builder(4096)
 	mut longest_path := 0 // longest string in last column to get first row separator to stretch far enough
 
 	for lang, config in languages {
-		mut availability_str := 'NOT FOUND'
-		mut is_available_color := red
-
 		is_available := config.get('availability').to_bool()
-		if is_available {
-			availability_str = 'FOUND'
-			is_available_color = green
-		}
+		availability_str := if is_available { 'FOUND' } else { 'NOT FOUND' }
+		is_available_color := if is_available { green } else { red }
 
-		mut path_str := 'x'
-		mut path_color := magenta
-		if 'path' in config.to_map() {
-			path_str = config.get('path').to_str()
-			path_color = cyan
-		}
+		has_path := 'path' in config.to_map()
+		path_str := if has_path { config.get('path').to_str() } else { 'x' }
+		path_color := if has_path { cyan } else { magenta }
 
 		if path_str.len > longest_path {
 			longest_path = path_str.len
@@ -57,31 +50,22 @@ fn list_all_supported_languages() {
 	println('${'NAME':-15} ${'STATUS':-12} PATH')
 	println('-'.repeat(29 + longest_path)) // 15 (name) + 1 (space) + 12 (status) + 1 (space)
 	println(content.str())
-	println('')
 }
 
 fn list_all_supported_package_managers() {
 
-	packages := tool_detector.get_package_managers()
+	packages := tool_detector.package_manager_registry
 	mut content := strings.new_builder(4096)
 	mut longest_path := 0 // longest string in last column to get first row separator to stretch far enough
 
 	for package, config in packages {
-		mut availability_str := 'NOT FOUND'
-		mut is_available_color := red
-
 		is_available := config.get('availability').to_bool()
-		if is_available {
-			availability_str = 'FOUND'
-			is_available_color = green
-		}
+		availability_str := if is_available { 'FOUND' } else { 'NOT FOUND' }
+		is_available_color := if is_available { green } else { red }
 
-		mut path_str := 'x'
-		mut path_color := magenta
-		if 'path' in config.to_map() {
-			path_str = config.get('path').to_str()
-			path_color = cyan
-		}
+		has_path := 'path' in config.to_map()
+		path_str := if has_path { config.get('path').to_str() } else { 'x' }
+		path_color := if has_path { cyan } else { magenta }
 
 		if path_str.len > longest_path {
 			longest_path = path_str.len
@@ -97,10 +81,10 @@ fn list_all_supported_package_managers() {
 	println('${bold}${'NAME':-15} ${'STATUS':-12} PATH${format_reset}')
 	println('-'.repeat(29 + longest_path)) // 15 (name) + 1 (space) + 12 (status) + 1 (space)
 	println(content.str())
-	println('')
 }
 
 pub fn main() {
+	stopwatch := time.new_stopwatch()
 	// TODO: load languages
 
 	args := os.args.map(if it.starts_with('--') { it.replace_once('-', '') } else { it })
@@ -196,13 +180,12 @@ pub fn main() {
 				'version' { cmd.version() }
 			    'list-languages' { list_all_supported_languages() }
 			    'language' {
-					all_languages := tool_detector.get_languages()
 					mut target_languages := cmd.flags.get_strings('language') or { [] }
 
 					for l in target_languages {
 						println('')
-						if l in all_languages {
-							language := all_languages.get(l)
+						language := tool_detector.get_language(l)
+						if language != none {
 							println(formatted_string('Detected supported programming language: ${l}', bold_gray))
 							println('Name: ${language.get('name').to_str()}')
 							println('Extensions: ${language.get('extensions').to_array()}')
@@ -221,4 +204,7 @@ pub fn main() {
 	}
 	commands.setup()
 	commands.parse(args)
+
+	elapsed_time := stopwatch.elapsed()
+	println(formatted_string('Took: ${elapsed_time.microseconds()} µs (${elapsed_time.milliseconds()} ms)', bold_gray))
 }

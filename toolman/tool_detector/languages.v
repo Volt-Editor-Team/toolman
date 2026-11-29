@@ -1,11 +1,13 @@
 module tool_detector
 
-import language_registry
+import languages
 import maple2
 
-pub fn get_languages() ConfigFormat {
+pub const language_registry = get_languages()
+
+fn get_languages() ConfigFormat {
 	mut res := ConfigFormat{}
-	for language in language_registry.builtin {
+	for language in languages.builtin {
 		mut data := maple2.load(language.to_string(), true) or {
 			eprintln('Failed to load file ${language.path} (error: ${err})')
 			continue
@@ -21,4 +23,12 @@ pub fn get_languages() ConfigFormat {
 	}
 
 	return res
+}
+
+@[inline; must_use]
+pub fn get_language(target string) ?ConfigFormat {
+	if target !in language_registry {
+		return none
+	}
+	return language_registry.get(target).to_map()
 }

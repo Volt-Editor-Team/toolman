@@ -1,0 +1,13 @@
+name = "vlang"
+extensions = [".v", ".vsh"]
+aliases = ["v"]
+executable = "v"
+command = ["v run"]
+
+installations = [
+	{
+		manager = ""
+		package = ""
+	}
+]
+

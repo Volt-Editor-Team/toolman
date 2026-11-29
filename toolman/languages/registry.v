@@ -1,7 +1,8 @@
-module language_registry
+module languages
 
 pub const builtin = [
 	$embed_file('python.maple')
 	$embed_file('lua.maple')
 	$embed_file('julia.maple')
+	$embed_file('v.maple')
 ]

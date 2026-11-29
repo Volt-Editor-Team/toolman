@@ -2,6 +2,7 @@ name = "lua"
 extensions = [".lua"]
 aliases = ["lua"]
 executable = "lua"
+command = ["lua"]
 
 installations = [
 	{

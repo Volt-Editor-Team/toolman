@@ -1,12 +1,14 @@
 module tool_detector
 
-import package_manager_registry
+import package_managers
 import maple2
 
 
-pub fn get_package_managers() ConfigFormat {
+pub const package_manager_registry = get_package_managers()
+
+fn get_package_managers() ConfigFormat {
 	mut res := ConfigFormat{}
-	for package in package_manager_registry.builtin {
+	for package in package_managers.builtin {
 		mut data := maple2.load(package.to_string(), true) or {
 			eprintln('Failed to load file ${package.path} (error: ${err})')
 			continue

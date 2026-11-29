@@ -2,6 +2,7 @@ name = "python"
 extensions = [".py"]
 aliases = ["py"]
 executable = "python"
+command = ["python"]
 
 installations = [
 	{
