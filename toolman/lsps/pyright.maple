@@ -1,6 +1,7 @@
 name = "pyright"
 languages = ["python"]
 executable = "pyright-langserver"
+extensions = [".py"]
 
 command = [
     "pyright-langserver",

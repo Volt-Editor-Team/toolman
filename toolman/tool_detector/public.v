@@ -20,5 +20,15 @@ pub fn get_package_manager(target string) ?ConfigFormat {
 	return package_manager_registry.get(target)
 }
 
+@[inline; noalloc; must_use]
+pub fn get_lsps() ConfigFormat {
+	return lsp_registry.get_all()
+}
+
+@[inline; noalloc; must_use]
+pub fn get_lsp(target string) ?ConfigFormat {
+	return lsp_registry.get(target)
+}
+
 
 

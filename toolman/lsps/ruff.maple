@@ -1,7 +1,7 @@
 name = "ruff"
 languages = ["python"]
-
-executables = ["ruff"]
+executable = "ruff"
+extensions = [".py"]
 
 command = [
     "ruff",
