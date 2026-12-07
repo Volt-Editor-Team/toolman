@@ -1,0 +1,12 @@
+name = "Node Package Manager"
+alias = "npm"
+executable = "npm"
+os = ["macos", "windows", "linux"]
+
+// installation = [
+// 	{
+// 		manager = "macos"
+// 		command = '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
+// 	}
+// ]
+

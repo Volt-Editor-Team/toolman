@@ -40,13 +40,13 @@ fn list_all_supported_languages() {
 			longest_path = path_str.len
 		}
 
-		content_str := '${lang:-15} ${formatted_string('${availability_str:-12}', is_available_color)} ${formatted_string(path_str, path_color)}'
+		content_str := '${lang:-15} ${formatted_string('${availability_str:-13}', is_available_color)} ${formatted_string(path_str, path_color)}'
 		content.writeln(content_str)
 	}
 
 	println(formatted_string('Detected available programming languages:', bold_gray))
 	println('')
-	println('${'NAME':-15} ${'STATUS':-12} PATH')
+	println('${'NAME':-15} ${'STATUS':-13} PATH')
 	println('-'.repeat(29 + longest_path)) // 15 (name) + 1 (space) + 12 (status) + 1 (space)
 	println(content.str())
 }
@@ -70,14 +70,14 @@ fn list_all_supported_package_managers() {
 			longest_path = path_str.len
 		}
 
-		content_str := '${package:-15} ${formatted_string('${availability_str:-12}', is_available_color)} ${formatted_string(path_str, path_color)}'
+		content_str := '${package:-30} ${formatted_string('${availability_str:-12}', is_available_color)} ${formatted_string(path_str, path_color)}'
 		content.writeln(content_str)
 	}
 
 	println(formatted_string('Detected ${@OS} supported package managers:', bold_gray))
 	println('')
-	println('${bold}${'NAME':-15} ${'STATUS':-12} PATH${format_reset}')
-	println('-'.repeat(29 + longest_path)) // 15 (name) + 1 (space) + 12 (status) + 1 (space)
+	println('${bold}${'NAME':-30} ${'STATUS':-12} PATH${format_reset}')
+	println('-'.repeat(44 + longest_path)) // 30 (name) + 1 (space) + 12 (status) + 1 (space)
 	println(content.str())
 }
 
@@ -100,14 +100,14 @@ fn list_all_supported_lsps() {
 			longest_path = path_str.len
 		}
 
-		content_str := '${package:-15} ${formatted_string('${availability_str:-12}', is_available_color)} ${formatted_string(path_str, path_color)}'
+		content_str := '${package:-30} ${formatted_string('${availability_str:-12}', is_available_color)} ${formatted_string(path_str, path_color)}'
 		content.writeln(content_str)
 	}
 
 	println(formatted_string('Detected supported lsps:', bold_gray))
 	println('')
-	println('${bold}${'NAME':-15} ${'STATUS':-12} PATH${format_reset}')
-	println('-'.repeat(29 + longest_path)) // 15 (name) + 1 (space) + 12 (status) + 1 (space)
+	println('${bold}${'NAME':-30} ${'STATUS':-12} PATH${format_reset}')
+	println('-'.repeat(44 + longest_path)) // 30 (name) + 1 (space) + 12 (status) + 1 (space)
 	println(content.str())
 }
 

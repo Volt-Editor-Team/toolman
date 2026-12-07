@@ -1,0 +1,20 @@
+name = "typescript-language-server"
+languages = ["typescript"]
+executable = "typescript-language-server"
+extensions = [".ts", ".tsx"]
+
+command = [
+    "typescript-language-server",
+    "--stdio"
+]
+
+installations = [
+    {
+        manager = "homebrew"
+        package = "typescript-language-server"
+    },
+    {
+    	manager = "npm"
+    	package = "typescript-language-server"
+	}
+]
