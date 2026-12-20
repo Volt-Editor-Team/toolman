@@ -1,7 +1,7 @@
 module tool_detector
 
 import package_managers
-import maple2
+import maple
 
 pub const package_manager_registry = PackageManagerRegistry.new()
 
@@ -15,7 +15,7 @@ struct PackageManagerRegistry implements Registry {
 fn PackageManagerRegistry.new() PackageManagerRegistry{
 	mut res := ConfigFormat{}
 	for package in package_managers.builtin {
-		mut data := maple2.load(package.to_string(), true) or {
+		mut data := maple.load(package.to_string(), true) or {
 			eprintln('Failed to load file ${package.path} (error: ${err})')
 			continue
 		}

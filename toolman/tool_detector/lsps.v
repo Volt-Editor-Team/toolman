@@ -2,7 +2,7 @@ module tool_detector
 
 
 import lsps
-import maple2
+import maple
 
 const lsp_registry = LspRegistry.new()
 
@@ -18,7 +18,7 @@ fn LspRegistry.new() LspRegistry {
 	mut language_map := map[string][]string{}
 
 	for lsp in lsps.builtin {
-		mut data := maple2.load(lsp.to_string(), true) or {
+		mut data := maple.load(lsp.to_string(), true) or {
 			eprintln('Failed to load file ${lsp.path} (error: ${err})')
 			continue
 		}

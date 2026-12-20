@@ -1,10 +1,10 @@
 module tool_detector
 
-import maple2
+import maple
 import os
 
 // generated map from parsing .maple files
-type ConfigFormat = map[string]maple2.ValueT
+type ConfigFormat = map[string]maple.ValueT
 
 interface Registry {
 	get_all() ConfigFormat

@@ -1,7 +1,7 @@
 module tool_detector
 
 import languages
-import maple2
+import maple
 
 const language_registry = LanguageRegistry.new()
 
@@ -17,7 +17,7 @@ fn LanguageRegistry.new() LanguageRegistry {
 	mut language_map := ConfigFormat{}
 
 	for language in languages.builtin {
-		mut data := maple2.load(language.to_string(), true) or {
+		mut data := maple.load(language.to_string(), true) or {
 			eprintln('Failed to load file ${language.path} (error: ${err})')
 			continue
 		}
