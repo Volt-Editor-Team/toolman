@@ -10,9 +10,8 @@ struct PackageManagerRegistry implements Registry {
 	package_managers ConfigFormat @[required]
 }
 
-
 @[comptime]
-fn PackageManagerRegistry.new() PackageManagerRegistry{
+fn PackageManagerRegistry.new() PackageManagerRegistry {
 	mut res := ConfigFormat{}
 	for package in package_managers.builtin {
 		mut data := maple.load(package.to_string(), true) or {
@@ -20,13 +19,13 @@ fn PackageManagerRegistry.new() PackageManagerRegistry{
 			continue
 		}
 
-		system := data.get('os').to_array()
+		system := data.get('os') or { continue }.to_array()
 		if @OS !in system {
 			continue
 		}
 
-		name := data.get('name').to_str()
-		exe := data.get('executable').to_str()
+		name := data.get('name') or { continue }.to_str()
+		exe := data.get('executable') or { continue }.to_str()
 		availability := check_availability(exe)
 		data['availability'] = availability.available
 		if availability.path != none {
@@ -40,16 +39,15 @@ fn PackageManagerRegistry.new() PackageManagerRegistry{
 	}
 }
 
-@[inline; noalloc; must_use]
+@[inline; must_use]
 fn (registry PackageManagerRegistry) get_all() ConfigFormat {
 	return registry.package_managers
 }
 
-@[inline; noalloc; must_use]
+@[inline; must_use]
 fn (registry PackageManagerRegistry) get(target string) ?ConfigFormat {
 	if target in registry.package_managers {
-		return registry.package_managers.get(target).to_map()
+		return registry.package_managers.get(target) or { return none }.to_map()
 	}
 	return none
 }
-

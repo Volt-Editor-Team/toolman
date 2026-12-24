@@ -1,6 +1,5 @@
 module tool_detector
 
-
 import lsps
 import maple
 
@@ -9,7 +8,7 @@ const lsp_registry = LspRegistry.new()
 @[minify; noinit]
 struct LspRegistry {
 	language_map map[string][]string
-	lsps ConfigFormat @[required]
+	lsps         ConfigFormat @[required]
 }
 
 @[comptime]
@@ -23,15 +22,15 @@ fn LspRegistry.new() LspRegistry {
 			continue
 		}
 
-		name := data.get('name').to_str()
-		exe := data.get('executable').to_str()
+		name := data.get('name') or { continue }.to_str()
+		exe := data.get('executable') or { continue }.to_str()
 		availability := check_availability(exe)
 		data['availability'] = availability.available
 		if availability.path != none {
 			data['path'] = availability.path
 		}
 
-		languages := data.get('languages').to_array()
+		languages := data.get('languages') or { continue }.to_array()
 
 		for language in languages {
 			if language.to_str() !in language_map {
@@ -44,20 +43,20 @@ fn LspRegistry.new() LspRegistry {
 	}
 
 	return LspRegistry{
-		lsps: lsp_map
+		lsps:         lsp_map
 		language_map: language_map
 	}
 }
 
-@[inline; noalloc; must_use]
+@[inline; must_use]
 fn (registry LspRegistry) get_all() ConfigFormat {
 	return registry.lsps
 }
 
-@[inline; noalloc; must_use]
+@[inline; must_use]
 fn (registry LspRegistry) get(target string) ?ConfigFormat {
 	if target in registry.lsps {
-		mut result := registry.lsps.get(target).to_map()
+		mut result := registry.lsps.get(target) or { return none }.to_map()
 		result['length'] = 1
 		return result
 	}
@@ -65,13 +64,13 @@ fn (registry LspRegistry) get(target string) ?ConfigFormat {
 	if target in registry.language_map {
 		found_lsps := registry.language_map[target]
 		if found_lsps.len == 1 {
-			mut result := registry.lsps.get(found_lsps.first()).to_map()
+			mut result := registry.lsps.get(found_lsps.first()) or { return none }.to_map()
 			result['length'] = 1
 			return result
 		} else {
 			mut result := ConfigFormat{}
 			for lsp_name in found_lsps {
-				result[lsp_name] = registry.lsps.get(lsp_name).to_map()
+				result[lsp_name] = registry.lsps.get(lsp_name) or { return none }.to_map()
 			}
 			result['length'] = found_lsps.len
 			return result
@@ -82,13 +81,13 @@ fn (registry LspRegistry) get(target string) ?ConfigFormat {
 		if full_name in registry.language_map {
 			found_lsps := registry.language_map[full_name]
 			if found_lsps.len == 1 {
-				mut result := registry.lsps.get(found_lsps.first()).to_map()
+				mut result := registry.lsps.get(found_lsps.first()) or { return none }.to_map()
 				result['length'] = 1
 				return result
 			} else {
 				mut result := ConfigFormat{}
 				for lsp_name in found_lsps {
-					result[lsp_name] = registry.lsps.get(lsp_name).to_map()
+					result[lsp_name] = registry.lsps.get(lsp_name) or { return none }.to_map()
 				}
 				result['length'] = found_lsps.len
 				return result
@@ -98,5 +97,3 @@ fn (registry LspRegistry) get(target string) ?ConfigFormat {
 
 	return none
 }
-
-

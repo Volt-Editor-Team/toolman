@@ -21,19 +21,19 @@ fn formatted_string(base string, format string) string {
 	return '${format}${base}${format_reset}'
 }
 
-fn list_all_supported_languages() {
+fn list_all_supported_languages() ! {
 	languages := tool_detector.get_languages()
 
 	mut content := strings.new_builder(4096)
 	mut longest_path := 0 // longest string in last column to get first row separator to stretch far enough
 
 	for lang, config in languages {
-		is_available := config.get('availability').to_bool()
+		is_available := config.get('availability')!.to_bool()
 		availability_str := if is_available { 'FOUND' } else { 'NOT FOUND' }
 		is_available_color := if is_available { green } else { red }
 
 		has_path := 'path' in config.to_map()
-		path_str := if has_path { config.get('path').to_str() } else { 'x' }
+		path_str := if has_path { config.get('path')!.to_str() } else { 'x' }
 		path_color := if has_path { cyan } else { magenta }
 
 		if path_str.len > longest_path {
@@ -51,19 +51,18 @@ fn list_all_supported_languages() {
 	println(content.str())
 }
 
-fn list_all_supported_package_managers() {
-
+fn list_all_supported_package_managers() ! {
 	packages := tool_detector.get_package_managers()
 	mut content := strings.new_builder(4096)
 	mut longest_path := 0 // longest string in last column to get first row separator to stretch far enough
 
 	for package, config in packages {
-		is_available := config.get('availability').to_bool()
+		is_available := config.get('availability')!.to_bool()
 		availability_str := if is_available { 'FOUND' } else { 'NOT FOUND' }
 		is_available_color := if is_available { green } else { red }
 
 		has_path := 'path' in config.to_map()
-		path_str := if has_path { config.get('path').to_str() } else { 'x' }
+		path_str := if has_path { config.get('path')!.to_str() } else { 'x' }
 		path_color := if has_path { cyan } else { magenta }
 
 		if path_str.len > longest_path {
@@ -81,19 +80,18 @@ fn list_all_supported_package_managers() {
 	println(content.str())
 }
 
-fn list_all_supported_lsps() {
-
+fn list_all_supported_lsps() ! {
 	packages := tool_detector.get_lsps()
 	mut content := strings.new_builder(4096)
 	mut longest_path := 0 // longest string in last column to get first row separator to stretch far enough
 
 	for package, config in packages {
-		is_available := config.get('availability').to_bool()
+		is_available := config.get('availability')!.to_bool()
 		availability_str := if is_available { 'FOUND' } else { 'NOT FOUND' }
 		is_available_color := if is_available { green } else { red }
 
 		has_path := 'path' in config.to_map()
-		path_str := if has_path { config.get('path').to_str() } else { 'x' }
+		path_str := if has_path { config.get('path')!.to_str() } else { 'x' }
 		path_color := if has_path { cyan } else { magenta }
 
 		if path_str.len > longest_path {
@@ -203,32 +201,32 @@ pub fn main() {
 				}
 			},
 			cli.Command{
-				name: 'list-languages'
-				alias: 'ls-l'
-				flags: []
+				name:    'list-languages'
+				alias:   'ls-l'
+				flags:   []
 				execute: fn (cmd cli.Command) ! {
-					list_all_supported_languages()
+					list_all_supported_languages()!
 				}
 			},
 			cli.Command{
-				name: 'list-package-managers'
-				alias: 'ls-pm'
+				name:    'list-package-managers'
+				alias:   'ls-pm'
 				execute: fn (cmd cli.Command) ! {
-					list_all_supported_package_managers()
+					list_all_supported_package_managers()!
 				}
 			},
 			cli.Command{
-				name: 'list-lsps'
-				alias: 'ls-lsp'
+				name:    'list-lsps'
+				alias:   'ls-lsp'
 				execute: fn (cmd cli.Command) ! {
-					list_all_supported_lsps()
+					list_all_supported_lsps()!
 				}
-			}
+			},
 		]
-		execute: fn (cmd cli.Command) ! {
+		execute:     fn (cmd cli.Command) ! {
 			flags := cmd.flags.get_all_found()
 			if flags.len == 0 || flags.len > 1 {
-				println(formatted_string("\nA flag must be specified\n", bold_gray))
+				println(formatted_string('\nA flag must be specified\n', bold_gray))
 				cmd.execute_help()
 				return
 			}
@@ -236,60 +234,75 @@ pub fn main() {
 			match flags[0].name {
 				'help' { cmd.execute_help() }
 				'version' { cmd.version() }
-			    'list-languages' { list_all_supported_languages() }
-			    'language' {
+				'list-languages' { list_all_supported_languages()! }
+				'language' {
 					mut target_languages := cmd.flags.get_strings('language') or { [] }
 
 					for l in target_languages {
 						if language := tool_detector.get_language(l) {
 							println(formatted_string('Detected supported programming language: ${l}', bold_gray))
-							println('Name: ${language.get('name').to_str()}')
-							println('Extensions: ${language.get('extensions').to_array()}')
-							println('Aliases: ${language.get('aliases').to_array()}')
-							println('Executable: ${if language.get('availability').to_bool() { language.get('path').to_str() } else { 'Unknown' }}')
+							println('Name: ${language.get('name')!.to_str()}')
+							println('Extensions: ${language.get('extensions')!.to_array()}')
+							println('Aliases: ${language.get('aliases')!.to_array()}')
+							println('Executable: ${if language.get('availability')!.to_bool() {
+								language.get('path')!.to_str()
+							} else {
+								'Unknown'
+							}}')
 						} else {
 							println(formatted_string('Unable to detect ${l} in supported languages', red))
 						}
 					}
 					println('')
 				}
-			    'list-package-managers' { list_all_supported_package_managers() }
-			    'package-manager' {
+				'list-package-managers' { list_all_supported_package_managers()! }
+				'package-manager' {
 					mut target_pms := cmd.flags.get_strings('package-manager') or { [] }
 
 					for package_manager in target_pms {
 						if pm := tool_detector.get_package_manager(package_manager) {
 							println(formatted_string('Detected supported package manager: ${package_manager}', bold_gray))
-							println('Name: ${pm.get('name').to_str()}')
-							println('Aliases: ${pm.get('alias').to_str()}')
-							println('Executable: ${if pm.get('availability').to_bool() { pm.get('path').to_str() } else { 'Unknown' }}')
+							println('Name: ${pm.get('name')!.to_str()}')
+							println('Aliases: ${pm.get('alias')!.to_str()}')
+							println('Executable: ${if pm.get('availability')!.to_bool() {
+								pm.get('path')!.to_str()
+							} else {
+								'Unknown'
+							}}')
 						} else {
 							println(formatted_string('Unable to detect ${package_manager} in supported package managers', red))
-
 						}
 					}
 					println('')
 				}
-			    'list-lsps' { list_all_supported_lsps() }
-			    'lsp' {
+				'list-lsps' { list_all_supported_lsps()! }
+				'lsp' {
 					mut target_pms := cmd.flags.get_strings('lsp') or { [] }
 
 					for lsp in target_pms {
 						if mut lsp_object := tool_detector.get_lsp(lsp) {
-							mut length := lsp_object.get('length').to_int()
+							mut length := lsp_object.get('length')!.to_int()
 							if length == 1 {
-									println(formatted_string('Detected supported lsp: ${lsp}', bold_gray))
-									println('Name: ${lsp_object.get('name').to_str()}')
-									println('Languages: ${lsp_object.get('languages').to_array()}')
-									println('Executable: ${if lsp_object.get('availability').to_bool() { lsp_object.get('path').to_str() } else { 'Unknown' }}')
+								println(formatted_string('Detected supported lsp: ${lsp}', bold_gray))
+								println('Name: ${lsp_object.get('name')!.to_str()}')
+								println('Languages: ${lsp_object.get('languages')!.to_array()}')
+								println('Executable: ${if lsp_object.get('availability')!.to_bool() {
+									lsp_object.get('path')!.to_str()
+								} else {
+									'Unknown'
+								}}')
 							} else {
 								lsp_object.delete('length')
 								mut counter := 0
 								println(formatted_string('Detected supported lsps: ${lsp_object.keys()}', bold_gray))
 								for _, language_lsp in lsp_object {
-									println('Name: ${language_lsp.get('name').to_str()}')
-									println('Languages: ${language_lsp.get('languages').to_array()}')
-									println('Executable: ${if language_lsp.get('availability').to_bool() { language_lsp.get('path').to_str() } else { 'Unknown' }}')
+									println('Name: ${language_lsp.get('name')!.to_str()}')
+									println('Languages: ${language_lsp.get('languages')!.to_array()}')
+									println('Executable: ${if language_lsp.get('availability')!.to_bool() {
+										language_lsp.get('path')!.to_str()
+									} else {
+										'Unknown'
+									}}')
 
 									if counter < length - 1 {
 										println('')
@@ -303,7 +316,7 @@ pub fn main() {
 					}
 					println('')
 				}
-			    else { return }
+				else { return }
 			}
 		}
 	}

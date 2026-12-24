@@ -7,7 +7,7 @@ const language_registry = LanguageRegistry.new()
 
 @[minify; noinit]
 struct LanguageRegistry implements Registry {
-	aliases map[string]string
+	aliases   map[string]string
 	languages ConfigFormat @[required]
 }
 
@@ -21,13 +21,13 @@ fn LanguageRegistry.new() LanguageRegistry {
 			eprintln('Failed to load file ${language.path} (error: ${err})')
 			continue
 		}
-		name := data.get('name').to_str()
+		name := data.get('name') or { continue }.to_str()
 
-		exes := data.get('executables').to_array()
+		exes := data.get('executables') or { continue }.to_array()
 		mut availability := ?ExecutableStatus(none)
 		for exe in exes {
 			availability = check_availability(exe.to_str())
-			if availability.available {
+			if availability or { continue }.available {
 				break
 			}
 		}
@@ -39,7 +39,7 @@ fn LanguageRegistry.new() LanguageRegistry {
 			}
 		}
 
-		aliases := data.get('aliases').to_array()
+		aliases := data.get('aliases') or { continue }.to_array()
 		for alias in aliases {
 			alias_map[alias.to_str()] = name
 		}
@@ -49,28 +49,28 @@ fn LanguageRegistry.new() LanguageRegistry {
 	// println(default_registry)
 	return LanguageRegistry{
 		languages: language_map
-		aliases: alias_map
+		aliases:   alias_map
 	}
 }
 
-@[inline; noalloc; must_use]
+@[inline; must_use]
 fn (registry LanguageRegistry) resolve_alias(alias string) ?string {
 	return language_registry.aliases[alias] or { none }
 }
 
-@[inline; noalloc; must_use]
+@[inline; must_use]
 fn (registry LanguageRegistry) get_all() ConfigFormat {
 	return registry.languages
 }
 
-@[inline; noalloc; must_use]
+@[inline; must_use]
 fn (registry LanguageRegistry) get(target string) ?ConfigFormat {
 	if target in registry.languages {
-		return registry.languages.get(target).to_map()
+		return registry.languages.get(target) or { return none }.to_map()
 	}
 
 	if full_name := registry.resolve_alias(target) {
-		return registry.languages.get(full_name).to_map()
+		return registry.languages.get(full_name) or { return none }.to_map()
 	}
 
 	return none
